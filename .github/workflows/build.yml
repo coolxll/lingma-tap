@@ -152,6 +152,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Setup Go
         uses: actions/setup-go@v7
@@ -169,10 +171,14 @@ jobs:
         env:
           UPDATE_SIGNING_PRIVATE_KEY: ${{ secrets.UPDATE_SIGNING_PRIVATE_KEY }}
         run: go run ./cmd/update-manifest -dir artifacts -version "${{ github.ref_name }}"
+      - name: Generate release notes
+        shell: bash
+        run: bash .github/scripts/generate-release-notes.sh "${{ github.ref_name }}" release-notes.md
 
       - name: Release
         uses: softprops/action-gh-release@v3
         with:
+          body_path: release-notes.md
           files: |
             artifacts/*.zip
             artifacts/*.dmg
