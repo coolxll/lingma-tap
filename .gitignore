@@ -39,6 +39,7 @@ Thumbs.db
 node_modules/
 web/node_modules/
 web/dist
+*.tsbuildinfo
 
 # SQLite databases (runtime data)
 *.db
